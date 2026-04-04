@@ -26,9 +26,8 @@ type ChessGameResponse = { game: ChessGame };
 type ScheduleMatchResponse = { game: ChessGame };
 
 type ScheduleMatchBody = {
-  ammAddress: string;
-  whiteModel: string;
-  blackModel: string;
+  whiteModel?: string;
+  blackModel?: string;
   initialFEN?: string;
 };
 

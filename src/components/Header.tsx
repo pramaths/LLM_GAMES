@@ -1,25 +1,24 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
-import { useWallet } from '@solana/wallet-adapter-react';
 
 const navItems = [
   { path: '/', label: 'Arena' },
-  { path: '/setup', label: 'New Match' },
   { path: '/history', label: 'History' },
 ];
 
 export const Header = () => {
   const location = useLocation();
-  const { publicKey, connected } = useWallet();
 
   return (
-    <header className="border-b border-border/50 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
+    <header className="border-b border-border/40 backdrop-blur-md sticky top-0 z-50 bg-background/90">
       <div className="container flex items-center justify-between h-16">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="text-2xl">♟</span>
-          <span className="font-bold text-lg tracking-tight">
-            LLM <span className="text-primary">Arena</span>
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-base group-hover:bg-primary/20 transition-colors">
+            ♟
+          </div>
+          <span className="font-bold text-lg tracking-tight text-primary">
+            Arena
           </span>
         </Link>
 
@@ -29,10 +28,10 @@ export const Header = () => {
               key={item.path}
               to={item.path}
               className={cn(
-                'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all',
                 location.pathname === item.path
                   ? 'bg-primary/10 text-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
               )}
             >
               {item.label}
@@ -40,11 +39,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="wallet-button-container">
-            <WalletMultiButton />
-          </div>
-        </div>
+        <WalletMultiButton />
       </div>
     </header>
   );
